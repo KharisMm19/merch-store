@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeMerch - Premium Merchandise Store</title>
+    <!-- Tailwind CSS v4 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Sembunyikan elemen secara default untuk fitur tab/modal */
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div id="brand-link" class="flex items-center space-x-2 cursor-pointer">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-pink-500 flex items-center justify-center text-white shadow-md shadow-pink-200">
+                    <i class="fa-solid fa-bolt text-lg"></i>
+                </div>
+                <span class="text-2xl font-black tracking-wider text-blue-900">VIBE<span class="text-pink-500">MERCH</span></span>
+            </div>
+            
+            <nav id="landing-nav" class="hidden md:flex space-x-8 text-sm font-semibold text-slate-600">
+                <a href="#overview" class="hover:text-blue-600 transition-colors">Overview</a>
+                <a href="#items" class="hover:text-blue-600 transition-colors">Katalog</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <button id="cart-toggle" class="text-sm font-medium text-slate-600 hover:text-blue-600 border border-slate-200 px-4 py-2 rounded-xl hover:bg-slate-50 transition-all relative">
+                    <i class="fa-solid fa-cart-shopping mr-1"></i> Keranjang
+                    <span id="cart-count" class="absolute -top-2 -right-2 inline-flex items-center justify-center w-5 h-5 rounded-full bg-pink-500 text-white text-[10px] font-black">0</span>
+                </button>
+                <button id="admin-toggle" class="text-sm font-medium text-slate-600 hover:text-blue-600 border border-slate-200 px-4 py-2 rounded-xl hover:bg-slate-50 transition-all">
+                    <i class="fa-solid fa-lock mr-1"></i> Admin
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================== -->
+    <!-- VIEW: LANDING PAGE -->
+    <!-- ============================================== -->
+    <div id="view-landing" class="block">
+        <!-- Hero Section -->
+        <section class="relative bg-white py-20 lg:py-32 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold bg-blue-50 text-blue-600 uppercase tracking-widest mb-6">
+                        ✨ Koleksi Terkini 2026
+                    </span>
+                    <h1 class="text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-tight mb-6">
+                        Ekspresikan Vibe-mu dengan <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-pink-500">Merch Premium</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 mb-10 max-w-xl">
+                        Kombinasi sempurna estetika modern dan bahan premium.
+                    </p>
+                    <a href="#items" class="inline-flex items-center px-8 py-4 bg-pink-500 hover:bg-pink-600 text-white font-bold rounded-2xl shadow-lg transition-transform hover:-translate-y-1">
+                        Belanja Sekarang <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                <div class="relative flex justify-center">
+                    <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=600&auto=format&fit=crop" class="w-80 h-80 object-cover rounded-3xl shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500">
+                </div>
+            </div>
+        </section>
+
+        <!-- Overview Section -->
+        <section id="overview" class="py-24 bg-slate-50 border-y border-slate-100">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <h2 class="text-3xl font-black text-blue-900 mb-12">Mengapa VibeMerch?</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                        <i class="fa-solid fa-crown text-3xl text-blue-600 mb-4"></i>
+                        <h3 class="font-bold text-xl mb-2">Kualitas Premium</h3>
+                        <p class="text-sm text-slate-500">Bahan terbaik untuk kenyamanan harianmu.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                        <i class="fa-solid fa-palette text-3xl text-pink-500 mb-4"></i>
+                        <h3 class="font-bold text-xl mb-2">Desain Autentik</h3>
+                        <p class="text-sm text-slate-500">Karya kreator eksklusif yang stand out.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                        <i class="fa-solid fa-truck-fast text-3xl text-blue-600 mb-4"></i>
+                        <h3 class="font-bold text-xl mb-2">Pengiriman Cepat</h3>
+                        <p class="text-sm text-slate-500">Tiba di depan rumah dengan aman.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="bg-white rounded-3xl p-10 shadow-sm border border-slate-200">
+                    <h2 class="text-3xl font-black text-blue-900 mb-4">About Us</h2>
+                    <p id="about-description" class="text-slate-600 leading-relaxed text-lg">VibeMerch menghadirkan merchandise berkualitas dengan desain original untuk melengkapi gaya kreatif Anda.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalog Section -->
+        <section id="items" class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4">
+                <h2 class="text-3xl font-black text-blue-900 mb-12 text-center">Katalog Merchandise</h2>
+                <!-- Container untuk Inject Card via JS -->
+                <div id="catalog-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- VIEW: ADMIN DASHBOARD (CMS) -->
+    <!-- ============================================== -->
+    <div id="view-admin" class="hidden min-h-screen bg-slate-50 py-10">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 xl:grid-cols-[280px_minmax(0,1fr)] gap-8">
+                <aside class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sticky top-6 h-fit">
+                    <div class="mb-8">
+                        <p class="text-xs uppercase tracking-[0.35em] text-slate-500 mb-3">Admin CMS</p>
+                        <h2 class="text-2xl font-black text-slate-900">VibeMerch Dashboard</h2>
+                    </div>
+                    <nav class="space-y-3">
+                        <button type="button" data-admin-target="merch" class="admin-menu-button w-full text-left px-4 py-3 rounded-2xl bg-slate-50 hover:bg-slate-100 text-slate-800 font-semibold flex items-center gap-3">
+                            <i class="fa-solid fa-box"></i>
+                            <span>Merchandise</span>
+                        </button>
+                        <button type="button" data-admin-target="about" class="admin-menu-button w-full text-left px-4 py-3 rounded-2xl bg-slate-50 hover:bg-slate-100 text-slate-800 font-semibold flex items-center gap-3">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>About Us</span>
+                        </button>
+                        <button type="button" data-admin-target="checkout" class="admin-menu-button w-full text-left px-4 py-3 rounded-2xl bg-slate-50 hover:bg-slate-100 text-slate-800 font-semibold flex items-center gap-3">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span>Checkout</span>
+                        </button>
+                    </nav>
+                    <div class="mt-10 p-4 bg-slate-50 rounded-3xl border border-slate-200">
+                        <p class="text-xs uppercase tracking-[0.25em] text-slate-500 mb-3">Status</p>
+                        <p class="text-sm text-slate-700">Produk aktif: <span class="font-bold text-slate-900">0</span></p>
+                        <p class="text-sm text-slate-700">Keranjang: <span class="font-bold text-slate-900" id="sidebar-cart-count">0</span> item</p>
+                    </div>
+                </aside>
+
+                <main class="space-y-8">
+                    <div id="admin-empty" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-10 text-center text-slate-500">
+                        <p class="text-lg font-semibold mb-2">Pilih menu di sidebar untuk membuka konten admin.</p>
+                        <p class="text-sm">Konten utama akan muncul setelah Anda memilih menu.</p>
+                    </div>
+
+                    <div id="admin-content" class="hidden space-y-8">
+                        <section id="panel-merch" class="hidden space-y-6">
+                            <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                                    <h3 id="form-title" class="text-xl font-bold text-blue-900 mb-6">Tambah Item Baru</h3>
+                                    <form id="item-form" class="space-y-4">
+                                        <input type="hidden" id="item-id">
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Nama Item</label>
+                                            <input type="text" id="item-name" required class="w-full border rounded-xl px-4 py-2 text-sm focus:border-blue-500 outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Harga (Rp)</label>
+                                            <input type="number" id="item-price" required min="1" class="w-full border rounded-xl px-4 py-2 text-sm focus:border-blue-500 outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">URL Gambar</label>
+                                            <input type="url" id="item-image" required placeholder="https://..." class="w-full border rounded-xl px-4 py-2 text-sm focus:border-blue-500 outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Deskripsi</label>
+                                            <textarea id="item-desc" rows="3" required class="w-full border rounded-xl px-4 py-2 text-sm focus:border-blue-500 outline-none resize-none"></textarea>
+                                        </div>
+                                        <div class="flex space-x-2 pt-2">
+                                            <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-xl text-sm font-bold">Simpan</button>
+                                            <button type="button" data-action="cancel" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-sm font-bold">Batal</button>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                                    <h3 class="text-xl font-bold text-blue-900 mb-4">Daftar Merchandise</h3>
+                                    <div class="overflow-x-auto">
+                                        <table class="w-full text-left text-sm">
+                                            <thead class="text-xs uppercase text-slate-400 border-b">
+                                                <tr>
+                                                    <th class="pb-3">Item</th>
+                                                    <th class="pb-3">Harga</th>
+                                                    <th class="pb-3 text-right">Aksi</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="table-body" class="divide-y">
+                                                <!-- Diinject via JS -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="panel-about" class="hidden bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                            <h3 class="text-xl font-bold text-blue-900 mb-4">Edit About Us</h3>
+                            <p class="text-sm text-slate-500 mb-4">Ubah deskripsi About Us yang muncul di landing page.</p>
+                            <textarea id="about-editor" rows="5" class="w-full border rounded-2xl px-4 py-3 text-sm focus:border-blue-500 outline-none resize-none"></textarea>
+                            <button id="about-save" type="button" class="mt-4 w-full bg-pink-500 hover:bg-pink-600 text-white py-3 rounded-2xl font-bold">Simpan About Us</button>
+                        </section>
+
+                        <section id="panel-checkout" class="hidden bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                            <div class="flex flex-col gap-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-blue-900">Checkout Keranjang</h3>
+                                    <p class="text-slate-500">Lihat ringkasan keranjang dan lanjutkan ke pembayaran.</p>
+                                </div>
+                                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                                    <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+                                        <p class="text-sm text-slate-500">Jumlah item</p>
+                                        <p id="checkout-item-count" class="text-3xl font-black text-slate-900">0</p>
+                                    </div>
+                                    <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+                                        <p class="text-sm text-slate-500">Total keranjang</p>
+                                        <p id="checkout-total-amount" class="text-3xl font-black text-blue-600">Rp0</p>
+                                    </div>
+                                </div>
+                                <button id="checkout-open-button" type="button" class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-2xl font-bold">Buka Keranjang</button>
+                            </div>
+                        </section>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- ITEM DETAIL MODAL -->
+    <div id="item-detail-modal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl overflow-hidden shadow-2xl max-w-4xl w-full border border-slate-200">
+            <div class="grid grid-cols-1 lg:grid-cols-[420px_minmax(0,1fr)]">
+                <div class="h-96 lg:h-auto overflow-hidden bg-slate-100">
+                    <img id="detail-image" src="" alt="Item detail" class="w-full h-full object-cover">
+                </div>
+                <div class="p-8 flex flex-col justify-between">
+                    <div>
+                        <button type="button" data-action="close-modal" class="absolute right-4 top-4 text-slate-500 hover:text-slate-900 text-lg">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                        <h3 id="detail-name" class="text-3xl font-black text-slate-900 mb-4"></h3>
+                        <p id="detail-price" class="text-xl font-bold text-blue-600 mb-6"></p>
+                        <p id="detail-desc" class="text-slate-600 leading-relaxed mb-8"></p>
+                    </div>
+                    <div class="grid gap-3 w-full">
+                        <button type="button" data-action="buy-detail" class="w-full px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-semibold">Beli Sekarang</button>
+                        <button type="button" data-action="add-cart" class="w-full px-5 py-3 bg-slate-800 hover:bg-slate-900 text-white rounded-2xl font-semibold">Tambah Keranjang</button>
+                        <button type="button" data-action="close-modal" class="w-full px-5 py-3 bg-slate-100 hover:bg-slate-200 rounded-2xl font-semibold">Tutup</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART MODAL -->
+    <div id="cart-modal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl w-full max-w-3xl overflow-hidden shadow-2xl border border-slate-200">
+            <div class="px-6 py-5 border-b flex items-center justify-between">
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-900">Keranjang Anda</h3>
+                    <p class="text-sm text-slate-500">Produk yang disimpan untuk checkout.</p>
+                </div>
+                <button type="button" data-action="close" class="text-slate-500 hover:text-slate-900"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-6 space-y-4" data-cart-body></div>
+            <div class="p-6 border-t bg-slate-50 flex items-center justify-between">
+                <span class="font-bold text-slate-700">Total</span>
+                <span class="font-bold text-blue-600 text-lg" data-cart-total>Rp0</span>
+            </div>
+            <div class="p-6 border-t bg-white text-right">
+                <button type="button" data-action="checkout" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-semibold">Lanjut Pembayaran</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAYMENT MODAL -->
+    <div id="payment-modal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl border border-slate-200">
+            <div class="px-6 py-5 border-b flex items-center justify-between">
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-900">Pembayaran</h3>
+                    <p class="text-sm text-slate-500">Lengkapi data untuk menyelesaikan checkout.</p>
+                </div>
+                <button type="button" data-action="close" class="text-slate-500 hover:text-slate-900"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-6 space-y-6">
+                <div class="text-slate-600">
+                    <p>Pesanan: <span data-payment-name></span></p>
+                    <p>Total: <span class="font-bold text-blue-600" data-payment-total></span></p>
+                </div>
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Nama</label>
+                        <input name="name" required class="w-full border rounded-2xl px-4 py-3 text-sm focus:border-blue-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Email</label>
+                        <input type="email" name="email" required class="w-full border rounded-2xl px-4 py-3 text-sm focus:border-blue-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Nomor Kartu</label>
+                        <input name="card" required placeholder="xxxx xxxx xxxx xxxx" class="w-full border rounded-2xl px-4 py-3 text-sm focus:border-blue-500 outline-none">
+                    </div>
+                    <div class="flex justify-end gap-3 pt-4">
+                        <button type="button" data-action="close" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 rounded-2xl font-semibold">Batal</button>
+                        <button type="submit" class="px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-semibold">Bayar Sekarang</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
